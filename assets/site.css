@@ -237,3 +237,7 @@
 .contact-card label{color:#435168}
 .network-caption{color:#a9bfd2}
 @media(prefers-reduced-motion:reduce){.skip-link{transition:none!important}}
+
+
+/* SVG packet motion is decorative; hide moving packets when reduced motion is requested. */
+@media(prefers-reduced-motion:reduce){.network-packets,.solution-packets{display:none!important}}
