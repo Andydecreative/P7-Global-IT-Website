@@ -259,3 +259,11 @@
 .not-found .button{display:inline-flex;align-items:center;justify-content:center;gap:12px}
 .not-found .button-outline{border:1px solid rgba(255,255,255,.32);color:#fff;padding:14px 22px;border-radius:3px;font-weight:600}
 @media(max-width:600px){.not-found{min-height:calc(100vh - 72px);padding:80px 24px}.not-found-code{margin-bottom:28px}}
+
+/* 404 page — reuse the homepage's immersive hero language */
+.hero-404{min-height:680px;padding-top:85px;padding-bottom:75px}
+.hero-404 .error-code{font:500 clamp(16px,2vw,22px)/1 var(--mono);letter-spacing:.18em;color:var(--lime);margin:0 0 17px}
+.hero-404 h1{margin-bottom:24px}
+.hero-404 .hero-lead{max-width:510px}
+@media(max-width:900px){.hero-404{grid-template-columns:1fr;min-height:auto;padding-top:85px;padding-bottom:55px}.hero-404 .hero-visual{height:390px;width:100%;max-width:560px;margin:20px auto 0}}
+@media(max-width:600px){.hero-404{padding:70px 7vw 35px}.hero-404 .hero-visual{height:300px}.hero-404 .float-tag{padding:9px 10px;font-size:7px}.hero-404 .orbit-a{width:300px;height:190px}.hero-404 .orbit-b{width:360px;height:240px}}
