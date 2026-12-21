@@ -3,7 +3,7 @@
 
 /* P7 hero: stronger engine contrast and revolving capability labels */
 .engine-shell{isolation:isolate}
-.engine-shell:before{content:"";position:absolute;z-index:0;width:82%;aspect-ratio:1.48;border-radius:50%;background:radial-gradient(ellipse,rgba(245,248,252,.98) 0%,rgba(226,240,250,.94) 48%,rgba(207,229,244,.52) 68%,rgba(17,125,190,0) 78%);box-shadow:0 0 75px rgba(17,125,190,.22)}
+.engine-shell:before{content:none!important;display:none!important}
 .engine-mark{z-index:1;filter:drop-shadow(0 10px 22px rgba(0,0,0,.2))}
 .engine-sparks{z-index:3}
 .float-tag{top:50%;left:50%;right:auto;bottom:auto;z-index:4;white-space:nowrap;transform-origin:center center;animation:capability-orbit 24s linear infinite;border-color:rgba(117,200,221,.38);background:rgba(8,20,38,.94);box-shadow:0 8px 24px rgba(0,0,0,.24);color:#f5f8fc}
@@ -13,5 +13,9 @@
 .tag-c{--orbit-radius:205px;animation-delay:-16s}
 @keyframes capability-orbit{from{transform:translate(-50%,-50%) rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg) translateX(var(--orbit-radius)) rotate(-360deg)}}
 @media(max-width:900px){.tag-a,.tag-b,.tag-c{--orbit-radius:180px}.float-tag{padding:10px 12px;font-size:7px}}
-@media(max-width:700px){.hero-visual{transform:scale(.8);transform-origin:top center}.tag-a,.tag-b,.tag-c{--orbit-radius:158px}.float-tag{padding:9px 10px;font-size:7px;gap:8px}.float-tag b{font-size:11px}.engine-shell:before{width:88%}}
+@media(max-width:700px){.hero-visual{transform:scale(.8);transform-origin:top center}.tag-a,.tag-b,.tag-c{--orbit-radius:158px}.float-tag{padding:9px 10px;font-size:7px;gap:8px}.float-tag b{font-size:11px}.engine-shell:before{content:none!important;display:none!important}}
 @media(prefers-reduced-motion:reduce){.float-tag{animation:none;transform:translate(-50%,-50%)}.tag-a{left:18%;top:18%}.tag-b{left:82%;top:50%}.tag-c{left:50%;top:82%}}
+
+/* Glass finish: retain exact blue tone without a backing glow */
+.engine-shell:before{content:none!important;display:none!important}
+.engine-mark{filter:drop-shadow(0 9px 16px rgba(0,0,0,.24)) drop-shadow(0 0 9px rgba(17,125,190,.18))}
