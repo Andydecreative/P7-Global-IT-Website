@@ -18,6 +18,14 @@
       }
     });
   }
+  const demoForm = document.querySelector('[data-demo-form]');
+  if (demoForm) {
+    demoForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const status = demoForm.querySelector('[data-form-status]');
+      if (status) status.textContent = 'The secure enquiry service is not active yet. Please use the email address provided above.';
+    });
+  }
   const year = document.getElementById('year'); if (year) year.textContent = new Date().getFullYear();
   const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), {threshold:.12});
   document.querySelectorAll('.content-grid article,.cap-list a,.industry-grid>div,.duo-card').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
