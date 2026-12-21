@@ -38,10 +38,9 @@
         });
         const result = await response.json();
         if (!response.ok || result.success !== true) throw new Error(result.message || 'Your enquiry could not be submitted.');
-        enquiryForm.reset();
-        if (status) status.textContent = 'Thank you. Your enquiry has been submitted successfully. The P7 Global IT team will review it and get in touch.';
+        if (status) { status.classList.add('form-status-success'); status.textContent = 'Thank you. Web3Forms has accepted your enquiry. The P7 Global IT team will review it and get in touch.'; }
       } catch (error) {
-        if (status) status.textContent = error.message || 'We could not send your enquiry. Please try again, or email infop7globalit@gmail.com.';
+        if (status) { status.classList.remove('form-status-success'); status.classList.add('form-status-error'); status.textContent = (error && error.message) ? 'Your enquiry was not confirmed: ' + error.message + ' Please try again or email infop7globalit@gmail.com.' : 'Your enquiry could not be confirmed. Please try again or email infop7globalit@gmail.com.'; }
       } finally {
         if (submitButton) { submitButton.disabled = false; submitButton.innerHTML = buttonMarkup; }
       }
