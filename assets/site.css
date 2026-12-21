@@ -270,3 +270,7 @@
 
 .form-honeypot{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .contact-card button:disabled{opacity:.65;cursor:wait;transform:none}
+
+.contact-card [data-form-status]{padding:14px 16px;margin-top:18px;border-left:3px solid #778397;background:#f1f4f8;color:#35445a;font-size:13px;line-height:1.65}
+.contact-card [data-form-status].form-status-success{border-left-color:#29503e;background:#edf5ef;color:#214b36}
+.contact-card [data-form-status].form-status-error{border-left-color:#b42318;background:#fff1f0;color:#8a1c13}
