@@ -18,12 +18,33 @@
       }
     });
   }
-  const demoForm = document.querySelector('[data-demo-form]');
-  if (demoForm) {
-    demoForm.addEventListener('submit', event => {
+  const enquiryForm = document.querySelector('[data-web3forms-form]');
+  if (enquiryForm) {
+    const submitButton = enquiryForm.querySelector('[data-submit-button]');
+    const status = enquiryForm.querySelector('[data-form-status]');
+    const buttonMarkup = submitButton ? submitButton.innerHTML : '';
+    enquiryForm.addEventListener('submit', async event => {
       event.preventDefault();
-      const status = demoForm.querySelector('[data-form-status]');
-      if (status) status.textContent = 'The secure enquiry service is not active yet. Please use the email address provided above.';
+      if (!enquiryForm.reportValidity()) return;
+      if (submitButton) { submitButton.disabled = true; submitButton.textContent = 'Sending…'; }
+      if (status) { status.textContent = 'Sending your enquiry securely. Please wait…'; status.setAttribute('aria-live','polite'); }
+      try {
+        const formData = new FormData(enquiryForm);
+        const payload = Object.fromEntries(formData.entries());
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) throw new Error(result.message || 'Your enquiry could not be submitted.');
+        enquiryForm.reset();
+        if (status) status.textContent = 'Thank you. Your enquiry has been submitted successfully. The P7 Global IT team will review it and get in touch.';
+      } catch (error) {
+        if (status) status.textContent = error.message || 'We could not send your enquiry. Please try again, or email infop7globalit@gmail.com.';
+      } finally {
+        if (submitButton) { submitButton.disabled = false; submitButton.innerHTML = buttonMarkup; }
+      }
     });
   }
   const year = document.getElementById('year'); if (year) year.textContent = new Date().getFullYear();
