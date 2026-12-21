@@ -24,3 +24,14 @@
 .engine-shell:before{content:none!important;display:none!important}
 .engine-halo{display:none!important;box-shadow:none!important}
 .engine-mark{filter:none!important}
+
+/* Homepage credibility metrics */
+.stats-band{background:#eaf1f7;padding:42px 8vw;border-bottom:1px solid #dce5ee}
+.stats-inner{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.stat-item{padding:8px 38px;border-right:1px solid #cbd8e4;display:flex;flex-direction:column;align-items:flex-start}
+.stat-item:first-child{padding-left:0}
+.stat-item:last-child{border-right:0}
+.stat-number{font:600 clamp(44px,5vw,66px)/1 var(--display);letter-spacing:-.07em;color:var(--blue);font-variant-numeric:tabular-nums}
+.stat-item>span{font:600 13px var(--display);color:var(--ink);margin-top:12px}
+.stat-item small{font-size:11px;line-height:1.6;color:#718095;margin-top:6px}
+@media(max-width:700px){.stats-band{padding:28px 7vw}.stats-inner{grid-template-columns:1fr;gap:0}.stat-item,.stat-item:first-child{padding:21px 0;border-right:0;border-bottom:1px solid #cbd8e4}.stat-item:last-child{border-bottom:0}.stat-number{font-size:48px}}
