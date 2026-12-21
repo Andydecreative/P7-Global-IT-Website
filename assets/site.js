@@ -30,14 +30,15 @@
       if (status) { status.textContent = 'Sending your enquiry securely. Please wait…'; status.setAttribute('aria-live','polite'); }
       try {
         const formData = new FormData(enquiryForm);
-        const payload = Object.fromEntries(formData.entries());
         const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
+          headers: { 'Accept': 'application/json' },
+          body: formData
         });
-        const result = await response.json();
-        if (!response.ok || result.success !== true) throw new Error(result.message || 'Your enquiry could not be submitted.');
+        let result = {};
+        try { result = await response.json(); } catch (_) { /* handled below */ }
+        const apiMessage = result.message || (result.body && result.body.message) || result.error || 'Web3Forms did not return an explanation.';
+        if (!response.ok || result.success !== true) throw new Error('HTTP ' + response.status + ': ' + apiMessage);
         if (status) { status.classList.add('form-status-success'); status.textContent = 'Thank you. Web3Forms has accepted your enquiry. The P7 Global IT team will review it and get in touch.'; }
       } catch (error) {
         if (status) { status.classList.remove('form-status-success'); status.classList.add('form-status-error'); status.textContent = (error && error.message) ? 'Your enquiry was not confirmed: ' + error.message + ' Please try again or email infop7globalit@gmail.com.' : 'Your enquiry could not be confirmed. Please try again or email infop7globalit@gmail.com.'; }
