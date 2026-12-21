@@ -5,6 +5,30 @@
   const year = document.getElementById('year'); if (year) year.textContent = new Date().getFullYear();
   const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), {threshold:.12});
   document.querySelectorAll('.content-grid article,.cap-list a,.industry-grid>div,.duo-card').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
+  const counters = document.querySelectorAll('.stat-number[data-count]');
+  if (counters.length) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const runCounter = el => {
+      if (el.dataset.counted) return;
+      el.dataset.counted = 'true';
+      const target = Number(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      if (reducedMotion) { el.textContent = target + suffix; return; }
+      const duration = 1500;
+      const start = performance.now();
+      const tick = now => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(target * eased) + (progress === 1 ? suffix : '');
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const counterObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { runCounter(entry.target); counterObserver.unobserve(entry.target); }
+    }), {threshold:.45});
+    counters.forEach(el => counterObserver.observe(el));
+  }
   const canvas = document.getElementById('particles');
   if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth < 700) return;
   const ctx = canvas.getContext('2d'); let w=0,h=0,points=[],raf=0,mouse={x:-1000,y:-1000};
