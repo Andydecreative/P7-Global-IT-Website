@@ -107,3 +107,15 @@
  .article-list a>div{grid-column:1}
  .article-list a>i{grid-column:2;grid-row:1/3}
 }
+
+/* Legal pages: readable long-form policy layout */
+.legal{max-width:900px}
+.legal h2{font:500 clamp(25px,3vw,34px)/1.15 var(--display);letter-spacing:-.035em;margin:0 0 18px}
+.legal h3{font:600 17px/1.35 var(--display);margin:34px 0 10px;color:var(--ink)}
+.legal p,.legal li{font-size:14px;line-height:1.85;color:#58677b}
+.legal p{margin:0 0 16px}
+.legal ul{padding-left:22px;margin:8px 0 22px}
+.legal li{padding-left:5px;margin:7px 0}
+.legal strong{color:#233b6d}
+.legal-note{margin-top:42px;padding:20px 22px;border-left:2px solid #117dbe;background:#f2f6f9;color:#5e6d80;font-size:12px;line-height:1.8}
+.legal-note strong{display:block;margin-bottom:5px;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
