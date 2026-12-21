@@ -214,3 +214,11 @@
 @keyframes dash-hover{0%,100%{transform:perspective(900px) rotateY(-5deg) rotateX(2deg) translateY(0)}50%{transform:perspective(900px) rotateY(-3deg) rotateX(1deg) translateY(-5px)}}@keyframes dash-sheen{0%,25%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}@keyframes dash-draw{to{stroke-dashoffset:0}}@keyframes dash-dot{from{transform:translate(-5px,52px)}to{transform:translate(0,0)}}@keyframes dash-bar{to{transform:scaleX(1)}}@keyframes net-route{to{stroke-dashoffset:-56}}@keyframes net-node{0%,100%{transform:scale(.92);filter:drop-shadow(0 0 0 rgba(62,212,228,0))}50%{transform:scale(1.13);filter:drop-shadow(0 0 5px rgba(62,212,228,.55))}}
 @media(max-width:700px){.live-dashboard{width:96%;padding:12px 11px;transform:none;animation:none}.dash-kpis{gap:5px}.dash-kpis b{font-size:16px}.dash-main{gap:9px;grid-template-columns:1.2fr 1fr}.dash-bars>div{grid-template-columns:1fr .8fr 20px}.network-art svg{width:100%}}
 @media(prefers-reduced-motion:reduce){.live-dashboard,.live-dashboard:before,.dash-line,.dash-chart-dot,.dash-bars>div>i>em,.network-data-routes path,.network-nodes circle{animation:none!important}.dash-line{stroke-dashoffset:0}.dash-bars>div>i>em{transform:scaleX(1)}}
+
+/* Slow expanding rings across all interior page heroes */
+.page-hero:before,.page-hero:after{content:"";position:absolute;width:500px;height:500px;right:-80px;top:-180px;border:1px solid rgba(62,212,228,.2);border-radius:50%;pointer-events:none;transform-origin:center;animation:page-hero-rings 12s ease-out infinite}
+.page-hero:before{box-shadow:0 0 0 65px rgba(62,212,228,.035),0 0 0 130px rgba(62,212,228,.025);animation-delay:-6s}
+.page-hero:after{box-shadow:0 0 0 65px rgba(62,212,228,.045),0 0 0 130px rgba(62,212,228,.03)}
+@keyframes page-hero-rings{0%{transform:scale(.78);opacity:.15}18%{opacity:.75}75%{opacity:.38}100%{transform:scale(1.16);opacity:0}}
+@media(max-width:700px){.page-hero:before,.page-hero:after{width:360px;height:360px;right:-145px;top:-115px}}
+@media(prefers-reduced-motion:reduce){.page-hero:before,.page-hero:after{animation:none;opacity:.45;transform:none}}
