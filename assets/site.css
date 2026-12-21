@@ -119,3 +119,13 @@
 .legal strong{color:#233b6d}
 .legal-note{margin-top:42px;padding:20px 22px;border-left:2px solid #117dbe;background:#f2f6f9;color:#5e6d80;font-size:12px;line-height:1.8}
 .legal-note strong{display:block;margin-bottom:5px;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+
+
+/* Company disclosures and studio credit */
+.company-disclosure{display:flex;flex-wrap:wrap;gap:7px 22px;padding:20px 0 12px;border-top:1px solid rgba(119,131,151,.22);color:#8c9aab;font:10px/1.7 var(--mono)}
+.company-disclosure strong{width:100%;color:#dce5ef;font-size:10px;letter-spacing:.12em}
+.company-disclosure a,.site-credit a{color:#a9c9df;text-decoration:none}
+.company-disclosure a:hover,.site-credit a:hover{text-decoration:underline}
+.site-credit{margin:0;padding:5px 0 18px;color:#778397;font-size:11px;line-height:1.7}
+.site-credit a{color:#c3d8e8}
+@media(max-width:700px){.company-disclosure{display:grid;gap:5px;padding:17px 0 10px}}
