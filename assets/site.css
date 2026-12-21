@@ -241,3 +241,6 @@
 
 /* SVG packet motion is decorative; hide moving packets when reduced motion is requested. */
 @media(prefers-reduced-motion:reduce){.network-packets,.solution-packets{display:none!important}}
+
+/* Dashboard bar widths without inline style attributes */
+.dash-bars .bar-core{width:86%}.dash-bars .bar-field{width:68%}.dash-bars .bar-external{width:52%}
