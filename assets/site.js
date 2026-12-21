@@ -18,11 +18,10 @@
       const start = performance.now();
       const tick = now => {
         const progress = Math.min((now - start) / duration, 1);
-        // Ease out gently, while rendering tenths during the count-up to avoid
-        // the visibly stepped jumps caused by rounding every frame to integers.
+        // Keep the count-up smooth while displaying whole numbers only.
         const eased = 1 - Math.pow(1 - progress, 4);
         if (progress < 1) {
-          el.textContent = (target * eased).toFixed(1) + suffix;
+          el.textContent = Math.round(target * eased) + suffix;
           requestAnimationFrame(tick);
         } else {
           el.textContent = target + suffix;
