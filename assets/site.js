@@ -14,13 +14,19 @@
       const target = Number(el.dataset.count);
       const suffix = el.dataset.suffix || '';
       if (reducedMotion) { el.textContent = target + suffix; return; }
-      const duration = 1500;
+      const duration = 2400;
       const start = performance.now();
       const tick = now => {
         const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(target * eased) + (progress === 1 ? suffix : '');
-        if (progress < 1) requestAnimationFrame(tick);
+        // Ease out gently, while rendering tenths during the count-up to avoid
+        // the visibly stepped jumps caused by rounding every frame to integers.
+        const eased = 1 - Math.pow(1 - progress, 4);
+        if (progress < 1) {
+          el.textContent = (target * eased).toFixed(1) + suffix;
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = target + suffix;
+        }
       };
       requestAnimationFrame(tick);
     };
