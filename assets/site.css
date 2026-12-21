@@ -222,3 +222,18 @@
 @keyframes page-hero-rings{0%{transform:scale(.78);opacity:.15}18%{opacity:.75}75%{opacity:.38}100%{transform:scale(1.16);opacity:0}}
 @media(max-width:700px){.page-hero:before,.page-hero:after{width:360px;height:360px;right:-145px;top:-115px}}
 @media(prefers-reduced-motion:reduce){.page-hero:before,.page-hero:after{animation:none;opacity:.45;transform:none}}
+
+
+/* Accessibility enhancements: skip navigation, visible focus and readable secondary text */
+.skip-link{position:absolute;top:10px;left:10px;z-index:1000;transform:translateY(-160%);padding:13px 17px;background:#fff;color:#101b30;border:2px solid #117dbe;border-radius:3px;font:700 14px var(--body);box-shadow:0 5px 18px rgba(16,27,48,.2)}
+.skip-link:focus{transform:translateY(0);outline:3px solid #84b324;outline-offset:3px}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #117dbe;outline-offset:4px}
+.dark :where(a,button,[tabindex]):focus-visible,.hero :where(a,button):focus-visible,.page-hero :where(a,button):focus-visible{outline-color:#8ff7ff}
+.menu-toggle{cursor:pointer}
+.menu-toggle:focus-visible{outline:3px solid #117dbe;outline-offset:4px}
+.stat-item small{color:#58677b}
+.cap-list small,.industry-grid small,.article-list small{color:#59677a}
+.notice{color:#59677a}
+.contact-card label{color:#435168}
+.network-caption{color:#a9bfd2}
+@media(prefers-reduced-motion:reduce){.skip-link{transition:none!important}}
