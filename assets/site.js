@@ -1,7 +1,23 @@
 (() => {
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav');
-  if (toggle && nav) toggle.addEventListener('click', () => { const open = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open)); toggle.textContent = open ? '×' : '☰'; });
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.textContent = open ? '×' : '☰';
+    });
+    nav.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
+        toggle.textContent = '☰';
+        toggle.focus();
+      }
+    });
+  }
   const year = document.getElementById('year'); if (year) year.textContent = new Date().getFullYear();
   const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), {threshold:.12});
   document.querySelectorAll('.content-grid article,.cap-list a,.industry-grid>div,.duo-card').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
