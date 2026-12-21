@@ -19,3 +19,8 @@
 /* Glass finish: retain exact blue tone without a backing glow */
 .engine-shell:before{content:none!important;display:none!important}
 .engine-mark{filter:drop-shadow(0 9px 16px rgba(0,0,0,.24)) drop-shadow(0 0 9px rgba(17,125,190,.18))}
+
+/* P7 engine: clean, flat corporate blue with no backing glow or halo */
+.engine-shell:before{content:none!important;display:none!important}
+.engine-halo{display:none!important;box-shadow:none!important}
+.engine-mark{filter:none!important}
